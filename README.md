@@ -32,3 +32,23 @@ planned modules:
 - src/eval.py - ragas-style metrics
 - src/api/main.py - FastAPI ask/ingest/eval endpoints
 - streamlit_app.py - chat UI
+## setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env  # fill in OPENAI_API_KEY
+```
+
+## quickstart
+
+```bash
+# ingest a folder of policies
+python -m src.ingest --src data/sample_policies --out data/index
+
+# launch api
+uvicorn src.api.main:app --reload --port 8000
+
+# launch streamlit
+streamlit run streamlit_app.py
+```
