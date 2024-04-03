@@ -1,0 +1,23 @@
+[project]
+name = "enterprise-doc-search-rag"
+version = "0.1.0"
+description = "RAG over corporate policy docs with citations"
+authors = [{ name = "Sudhanshu Srivastava" }]
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
