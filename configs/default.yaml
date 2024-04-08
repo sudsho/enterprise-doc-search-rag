@@ -1,0 +1,57 @@
+# enterprise-doc-search-rag default config
+
+ingest:
+  source_dir: data/sample_policies
+  output_dir: data/index
+  chunking:
+    strategy: semantic   # one of: fixed | semantic | recursive
+    target_tokens: 450
+    overlap_tokens: 60
+    min_chunk_tokens: 80
+    respect_sections: true
+
+embed:
+  provider: openai       # openai | local
+  model: text-embedding-3-small
+  batch_size: 64
+  cache_dir: data/index/embed_cache
+
+store:
+  backend: chroma        # chroma | pgvector
+  chroma:
+    persist_dir: data/index/chroma
+    collection: policies
+  pgvector:
+    dsn: postgresql://localhost:5432/rag
+    table: policy_chunks
+  bm25:
+    path: data/index/bm25.pkl
+
+retrieve:
+  top_k_dense: 10
+  top_k_bm25: 10
+  fusion: rrf
+  rrf_k: 60
+  final_k: 6
+
+generate:
+  provider: openai
+  model: gpt-4-turbo-preview
+  temperature: 0.0
+  max_tokens: 700
+  cite_style: bracket    # bracket | footnote
+  refuse_when_no_context: true
+
+eval:
+  metrics: [faithfulness, answer_relevancy, context_precision]
+  judge_model: gpt-4-turbo-preview
+  sample_n: null
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_allow_origins: ["*"]
+
+logging:
+  level: INFO
+  json: true
