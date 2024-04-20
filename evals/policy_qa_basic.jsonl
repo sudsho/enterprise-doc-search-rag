@@ -1,0 +1,5 @@
+{"id": "q1", "question": "How many days of probation must an employee complete before requesting remote work?", "expected_answer": "90 days", "expected_citations": ["HR-001-remote-work"]}
+{"id": "q2", "question": "What are the core working hours for remote employees?", "expected_answer": "10:00 to 16:00 local time", "expected_citations": ["HR-001-remote-work"]}
+{"id": "q3", "question": "How much is the annual home office expense reimbursement?", "expected_answer": "Up to USD 500 per year", "expected_citations": ["HR-001-remote-work"]}
+{"id": "q4", "question": "What is the meal allowance for international travel?", "expected_answer": "USD 100 per day", "expected_citations": ["FIN-220-expense-reimbursement"]}
+{"id": "q5", "question": "Within how many days must expenses be submitted?", "expected_answer": "30 days", "expected_citations": ["FIN-220-expense-reimbursement"]}

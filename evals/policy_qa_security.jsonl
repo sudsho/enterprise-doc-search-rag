@@ -1,0 +1,5 @@
+{"id": "s1", "question": "Within how long after discovery must a security incident be reported?", "expected_answer": "Within 24 hours", "expected_citations": ["IT-014-acceptable-use"]}
+{"id": "s2", "question": "What severity level is assigned to a confirmed compromise without active data exfiltration?", "expected_answer": "P2", "expected_citations": ["SOP-505-incident-response"]}
+{"id": "s3", "question": "Within how many minutes must an on-call engineer open an incident ticket?", "expected_answer": "15 minutes", "expected_citations": ["SOP-505-incident-response"]}
+{"id": "s4", "question": "Who is responsible for external communication during a security incident?", "expected_answer": "The communications team", "expected_citations": ["SOP-505-incident-response"]}
+{"id": "s5", "question": "How long are emails retained for legal and audit purposes?", "expected_answer": "Up to seven years", "expected_citations": ["IT-014-acceptable-use"]}
