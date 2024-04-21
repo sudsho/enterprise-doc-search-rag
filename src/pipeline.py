@@ -41,8 +41,15 @@ def build_pipeline(cfg: AppConfig | None = None, llm_override=None):
     return retriever, llm, cfg
 
 
-def ask(question: str, cfg: AppConfig | None = None, llm_override=None) -> AnswerWithCitations:
+def ask(
+    question: str,
+    cfg: AppConfig | None = None,
+    llm_override=None,
+    top_k_override: int | None = None,
+) -> AnswerWithCitations:
     retriever, llm, cfg = build_pipeline(cfg, llm_override)
+    if top_k_override is not None:
+        retriever.cfg.final_k = top_k_override
     hits = retriever.retrieve(question)
     return answer_with_citations(
         question, hits, llm, refuse_when_no_context=cfg.generate.refuse_when_no_context
