@@ -79,6 +79,8 @@ def chunk_text(
                     if acc >= opts.overlap_tokens:
                         break
                 overlap_tail.reverse()
+                if len(overlap_tail) > len(cur):
+                    overlap_tail = overlap_tail[: len(cur)]
                 cur = list(overlap_tail)
                 cur_tokens = sum(approx_token_count(s) for s in cur)
                 chunk_offset = body.find(cur[0], 0) + body_start_offset if cur else chunk_offset
