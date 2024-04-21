@@ -43,7 +43,8 @@ def reciprocal_rank_fusion(
         h = entry["hit"]
         h.score = float(entry["score"])
         fused.append(h)
-    fused.sort(key=lambda h: h.score, reverse=True)
+    # break ties on dense rank when available
+    fused.sort(key=lambda h: (h.score, -(h.rank_dense or 999)), reverse=True)
     return fused
 
 
