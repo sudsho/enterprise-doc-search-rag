@@ -66,6 +66,16 @@ def context_precision(hits: list[Hit], expected_citations: list[str] | None) -> 
     return correct / len(hits)
 
 
+
+
+def citation_recall(answer: AnswerWithCitations, expected_citations: list[str] | None) -> float:
+    if not expected_citations:
+        return 0.0
+    present = {c.doc_id for c in answer.citations} | {c.chunk_id for c in answer.citations}
+    matched = sum(1 for e in expected_citations if e in present)
+    return matched / len(expected_citations)
+
+
 def evaluate_row(row: EvalRow) -> dict:
     return {
         "question": row.question,
@@ -74,13 +84,14 @@ def evaluate_row(row: EvalRow) -> dict:
         "context_precision": context_precision(row.hits, row.expected_citations),
         "refusal": row.answer.refusal,
         "n_citations": len(row.answer.citations),
+        "citation_recall": citation_recall(row.answer, row.expected_citations),
     }
 
 
 def aggregate(per_row: list[dict]) -> dict:
     if not per_row:
         return {}
-    keys = ["faithfulness", "answer_relevance", "context_precision"]
+    keys = ["faithfulness", "answer_relevance", "context_precision", "citation_recall"]
     return {k: sum(r[k] for r in per_row) / len(per_row) for k in keys}
 
 
