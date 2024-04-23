@@ -51,6 +51,8 @@ PARSERS = {".pdf": parse_pdf, ".docx": parse_docx, ".md": parse_markdown, ".mark
 
 
 def parse_any(path: Path) -> ParsedDoc:
+    if not path.exists():
+        raise FileNotFoundError(path)
     fn = PARSERS.get(path.suffix.lower())
     if fn is None:
         raise ValueError(f"unsupported file type: {path.suffix}")
