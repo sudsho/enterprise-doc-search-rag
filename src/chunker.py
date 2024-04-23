@@ -48,6 +48,8 @@ def chunk_text(
     opts: ChunkOpts | None = None,
 ) -> list[Chunk]:
     opts = opts or ChunkOpts()
+    if not text or not text.strip():
+        return []
     sections = _section_split(text) if opts.respect_sections else [(None, text)]
 
     out: list[Chunk] = []
