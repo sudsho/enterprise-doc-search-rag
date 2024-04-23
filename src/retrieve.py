@@ -59,6 +59,8 @@ class HybridRetriever:
         q_emb = self.embedder.embed([question])[0]
         dense_hits = self.dense.query(q_emb, top_k=self.cfg.top_k_dense)
         bm25_hits = self.bm25.query(question, top_k=self.cfg.top_k_bm25) if self.bm25 else []
+        if not bm25_hits and not dense_hits:
+            return []
         if not bm25_hits:
             fused = dense_hits
         elif not dense_hits:
