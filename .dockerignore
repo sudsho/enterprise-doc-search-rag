@@ -1,0 +1,9 @@
+.git
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+mlruns
+data/index
+data/raw
+.env
