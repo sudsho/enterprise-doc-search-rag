@@ -17,6 +17,19 @@ skeleton. build is rough, expect breakage. see `configs/default.yaml` for knobs.
 
 ## architecture
 
+```mermaid
+flowchart LR
+  A[policy docs] --> B[ingest + chunk]
+  B --> C[embed]
+  C --> D[(chroma)]
+  B --> E[(bm25)]
+  Q[user question] --> R[hybrid retrieve RRF]
+  D --> R
+  E --> R
+  R --> G[generate w/ citations]
+  G --> O[answer + citations]
+```
+
 ```
 docs/ -> ingest -> chunk -> embed -> store (chroma + bm25)
                                             |
