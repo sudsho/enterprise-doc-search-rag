@@ -65,3 +65,19 @@ uvicorn src.api.main:app --reload --port 8000
 # launch streamlit
 streamlit run streamlit_app.py
 ```
+
+## eval
+
+eval datasets live in `evals/`:
+
+- `policy_qa_basic.jsonl` - HR / finance Q&A with expected doc citations
+- `policy_qa_security.jsonl` - IT / SOP Q&A
+- `policy_qa_negative.jsonl` - questions outside the corpus, model should refuse
+
+Run:
+
+```bash
+python scripts/run_eval.py --dataset evals/policy_qa_basic.jsonl --out evals/results.json
+```
+
+Metrics: faithfulness, answer relevance, context precision, citation recall.
