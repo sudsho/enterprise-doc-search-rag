@@ -23,3 +23,21 @@ def test_chunker_attaches_pages():
     chunks = chunk_text("d1", "doc", text, pages, ChunkOpts(target_tokens=40, overlap_tokens=5, min_chunk_tokens=10))
     pages_set = {c.location.page_start for c in chunks}
     assert pages_set <= {1, 2}
+
+
+
+def test_chunker_handles_empty_text():
+    from src.chunker import ChunkOpts, chunk_text
+
+    chunks = chunk_text("d1", "doc", "", [(1, 0)], ChunkOpts())
+    assert chunks == []
+
+
+def test_chunker_no_section_headers():
+    from src.chunker import ChunkOpts, chunk_text
+
+    text = ". ".join(f"sentence {i}" for i in range(60)) + "."
+    pages = [(1, len(text))]
+    chunks = chunk_text("d1", "doc", text, pages, ChunkOpts(target_tokens=70, overlap_tokens=8, min_chunk_tokens=20))
+    sections = {c.location.section for c in chunks}
+    assert sections == {None}
