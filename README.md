@@ -81,3 +81,10 @@ python scripts/run_eval.py --dataset evals/policy_qa_basic.jsonl --out evals/res
 ```
 
 Metrics: faithfulness, answer relevance, context precision, citation recall.
+
+## docker
+
+```bash
+docker-compose up --build
+# api at http://localhost:8000, streamlit at http://localhost:8501
+```
