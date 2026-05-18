@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     rows = load_dataset(args.dataset)
     log.info("loaded %d eval rows", len(rows))
-    # leaving full pipeline wiring to the orchestrator script — see scripts/run_eval.py
+    # leaving full pipeline wiring to the orchestrator script - see scripts/run_eval.py
     return 0
 
 
