@@ -83,12 +83,28 @@ class EnvSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
-def load_config(path: str | Path = "configs/default.yaml") -> AppConfig:
+def _deep_merge(base: dict, over: dict) -> dict:
+    """recursively merge `over` into a copy of `base` (dicts merged, scalars replaced)."""
+    out = dict(base)
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def load_config(
+    path: str | Path = "configs/default.yaml",
+    overrides: dict[str, Any] | None = None,
+) -> AppConfig:
     p = Path(path)
     if not p.exists():
         raise FileNotFoundError(p)
     with p.open() as f:
         raw = yaml.safe_load(f)
+    if overrides:
+        raw = _deep_merge(raw, overrides)
     return AppConfig(**raw)
 
 

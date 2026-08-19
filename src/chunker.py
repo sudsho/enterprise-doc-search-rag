@@ -66,12 +66,14 @@ def chunk_text(
         cur: list[str] = []
         cur_tokens = 0
         chunk_offset = body_start_offset
+        emitted_in_section = False
         for sent in sentences:
             t = approx_token_count(sent)
             if cur_tokens + t > opts.target_tokens and cur_tokens >= opts.min_chunk_tokens:
                 out.append(
                     _build_chunk(doc_id, title, cur, section_title, chunk_offset, pages)
                 )
+                emitted_in_section = True
                 # overlap: tail sentences from current
                 overlap_tail: list[str] = []
                 acc = 0
@@ -88,7 +90,10 @@ def chunk_text(
                 chunk_offset = body.find(cur[0], 0) + body_start_offset if cur else chunk_offset
             cur.append(sent)
             cur_tokens += t
-        if cur and cur_tokens >= opts.min_chunk_tokens:
+        # flush the tail. emit if it clears the min budget, or if it is the whole
+        # of a small section that would otherwise be dropped entirely (a section
+        # is a semantic unit and should always produce at least one chunk).
+        if cur and (cur_tokens >= opts.min_chunk_tokens or not emitted_in_section):
             out.append(
                 _build_chunk(doc_id, title, cur, section_title, chunk_offset, pages)
             )

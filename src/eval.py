@@ -60,8 +60,14 @@ def context_precision(hits: list[Hit], expected_citations: list[str] | None) -> 
     if not hits or not expected_citations:
         return 0.0
     expected = set(expected_citations)
+    # eval sets name documents by their human id (the file stem == location.title);
+    # also accept a raw doc_id / chunk_id so either style of expectation matches.
     correct = sum(
-        1 for h in hits if h.chunk.location.doc_id in expected or h.chunk.chunk_id in expected
+        1
+        for h in hits
+        if h.chunk.location.doc_id in expected
+        or h.chunk.chunk_id in expected
+        or h.chunk.location.title in expected
     )
     return correct / len(hits)
 
@@ -71,7 +77,11 @@ def context_precision(hits: list[Hit], expected_citations: list[str] | None) -> 
 def citation_recall(answer: AnswerWithCitations, expected_citations: list[str] | None) -> float:
     if not expected_citations:
         return 0.0
-    present = {c.doc_id for c in answer.citations} | {c.chunk_id for c in answer.citations}
+    present = (
+        {c.doc_id for c in answer.citations}
+        | {c.chunk_id for c in answer.citations}
+        | {c.title for c in answer.citations}
+    )
     matched = sum(1 for e in expected_citations if e in present)
     return matched / len(expected_citations)
 
@@ -91,7 +101,9 @@ def evaluate_row(row: EvalRow) -> dict:
 def aggregate(per_row: list[dict]) -> dict:
     if not per_row:
         return {}
-    keys = ["faithfulness", "answer_relevance", "context_precision", "citation_recall"]
+    candidate = ["faithfulness", "answer_relevance", "context_precision", "citation_recall"]
+    # only average metrics that every row actually reported
+    keys = [k for k in candidate if all(k in r for r in per_row)]
     return {k: sum(r[k] for r in per_row) / len(per_row) for k in keys}
 
 

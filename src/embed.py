@@ -66,11 +66,22 @@ class LocalHashEmbedder:
 
 
 def make_embedder(provider: str, model: str, batch_size: int = 64) -> Embedder:
-    if provider == "openai":
+    """build an embedder.
+
+    `EDSR_EMBED_BACKEND` (openai|local) wins over the config `provider`. When
+    the resolved backend is openai but no `OPENAI_API_KEY` is present we fall
+    back to the deterministic local hashing embedder, so the whole pipeline
+    (ingest, retrieve, eval, api) runs offline with no keys or downloads.
+    """
+    resolved = os.environ.get("EDSR_EMBED_BACKEND", provider)
+    if resolved == "openai" and not os.environ.get("OPENAI_API_KEY"):
+        log.warning("no OPENAI_API_KEY set; falling back to local hashing embedder (offline)")
+        resolved = "local"
+    if resolved == "openai":
         return OpenAIEmbedder(model=model, batch_size=batch_size)
-    if provider == "local":
+    if resolved == "local":
         return LocalHashEmbedder()
-    raise ValueError(f"unknown provider {provider}")
+    raise ValueError(f"unknown provider {resolved}")
 
 
 def cache_path_for(text: str, root: Path) -> Path:

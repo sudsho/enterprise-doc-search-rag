@@ -1,7 +1,12 @@
-.PHONY: install ingest api streamlit test eval clean
+.PHONY: install smoke ingest api streamlit test eval clean
 
 install:
 	pip install -r requirements.txt
+
+# end-to-end offline smoke: ingest bundled docs, ask a cited question, run eval.
+# no API keys, no downloads, CPU only.
+smoke:
+	python scripts/smoke.py
 
 ingest:
 	python -m src.ingest --src data/sample_policies --out data/index
